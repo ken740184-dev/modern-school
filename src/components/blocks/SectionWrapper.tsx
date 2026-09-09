@@ -27,12 +27,14 @@ export function SectionWrapper({
   theme,
 }: SectionWrapperProps) {
   
+  const isTheme4 = theme === 'theme4';
+
   const bgClasses = {
-    white: 'bg-white text-black',
-    light: 'bg-muted/30 text-foreground',
-    dark: 'bg-[#0a0f1e] text-white',
-    navy: 'bg-[#0d1b3e] text-white',
-    accent: 'bg-accent-color text-white',
+    white: isTheme4 ? 'bg-[#F7F4EF] text-[#1B2B4B]' : 'bg-white text-black',
+    light: isTheme4 ? 'bg-[#FDFAF6] text-[#1B2B4B]' : 'bg-muted/30 text-foreground',
+    dark: isTheme4 ? 'bg-[#1B2B4B] text-white' : 'bg-[#0a0f1e] text-white',
+    navy: isTheme4 ? 'bg-[#1B2B4B] text-white' : 'bg-[#0d1b3e] text-white',
+    accent: isTheme4 ? 'bg-[#C0272D] text-white' : 'bg-accent-color text-white',
     image: 'bg-cover bg-center',
     gradient: ''
   }[background];

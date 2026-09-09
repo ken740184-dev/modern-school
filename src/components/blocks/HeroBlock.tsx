@@ -34,6 +34,50 @@ interface HeroBlockProps {
   theme?: string;
 }
 
+function HeroCarousel({ images }: { images: string[] }) {
+  const [currentIndex, setCurrentIndex] = React.useState(0);
+
+  React.useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [images.length]);
+
+  return (
+    <div className="absolute inset-0 w-full h-full overflow-hidden">
+      {images.map((img, index) => (
+        <motion.div
+          key={img + '-' + index}
+          className="absolute inset-0 w-full h-full bg-cover bg-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: currentIndex === index ? 1 : 0 }}
+          transition={{ duration: 1.2, ease: "easeInOut" }}
+          style={{ backgroundImage: `url(${img})` }}
+        />
+      ))}
+      
+      {/* Navigator dots */}
+      <div className="absolute bottom-6 left-0 right-0 z-20 flex justify-center gap-2">
+        {images.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => setCurrentIndex(index)}
+            className={cn(
+              "w-2.5 h-2.5 rounded-full transition-all duration-300",
+              currentIndex === index 
+                ? "bg-[#D4A853] w-6" 
+                : "bg-white/50 hover:bg-white"
+            )}
+            aria-label={`Go to slide ${index + 1}`}
+            suppressHydrationWarning
+          />
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function HeroBlock({
   eyebrowLabel,
   title,
@@ -99,12 +143,18 @@ export function HeroBlock({
         {backgroundType === 'gradient' && (
           <div className="w-full h-full" style={{ background: backgroundValue }} />
         )}
-        {backgroundType === 'image' && (
-          <div 
-            className="w-full h-full bg-cover bg-center" 
-            style={{ backgroundImage: `url(${backgroundValue})` }} 
-          />
-        )}
+        {backgroundType === 'image' && (() => {
+          const images = (backgroundValue || '').split(',').map(img => img.trim()).filter(Boolean);
+          if (images.length <= 1) {
+            return (
+              <div 
+                className="w-full h-full bg-cover bg-center" 
+                style={{ backgroundImage: `url(${images[0] || ''})` }} 
+              />
+            );
+          }
+          return <HeroCarousel images={images} />;
+        })()}
         {backgroundType === 'video' && (
           <video 
             autoPlay 

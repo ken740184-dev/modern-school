@@ -23,19 +23,11 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, GripVertical, Edit, Trash2, Image as ImageIcon, Pilcrow, Type, Film, Newspaper, MessageSquareQuote, HelpCircle, History, Activity, Zap, Users, PlayCircle, MapPin } from 'lucide-react';
+import { Loader2, GripVertical, Edit, Trash2, Image as ImageIcon, Pilcrow, Type, Film, Newspaper, MessageSquareQuote, HelpCircle, History, Activity, Zap, Users, PlayCircle, MapPin, Layout, Grid as GridIcon, Columns as ColumnsIcon, Bookmark, List, ChevronRight, Layers, Code2, Split, Search, Lock, Plus, FileText, Music, Map as MapIcon, CheckSquare, Calculator, Calendar as CalendarIcon, Clock, GraduationCap, Palette, ImagePlus } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../ui/alert-dialog';
 import { AdminImageUploadField } from './admin-image-upload-field';
-import { AdminAnnouncements } from './admin-announcements';
-import { AdminTestimonials } from './admin-testimonials';
-import { AdminFAQ } from './admin-faq';
-import { AdminTimeline } from './admin-timeline';
-import { AdminStatsExpanded } from './admin-stats-expanded';
-import { AdminCTABanner } from './admin-cta-banner';
-import { AdminTeamShowcase } from './admin-team-showcase';
-import { AdminVideoEmbed } from './admin-video-embed';
-import { AdminMapLocation } from './admin-map-location';
+import { BlockEditorDialog } from './BlockEditorDialog';
 
 
 const heroBlockSchema = z.object({
@@ -79,26 +71,36 @@ function SortableBlockItem({ block, onEdit, onDelete, onToggleVisibility }: { bl
             return <><Pilcrow className="h-4 w-4 mr-2 text-muted-foreground" /> Text: "{block.data.content?.substring(0, 30)}..."</>;
         case 'image':
             return <><ImageIcon className="h-4 w-4 mr-2 text-muted-foreground" /> Image: {block.data.alt}</>;
-        case 'announcements':
-            return <><Newspaper className="h-4 w-4 mr-2 text-muted-foreground" /> Announcements: {block.data.title}</>;
-        case 'testimonials':
-            return <><MessageSquareQuote className="h-4 w-4 mr-2 text-muted-foreground" /> Testimonials: {block.data.title}</>;
-        case 'faq':
-            return <><HelpCircle className="h-4 w-4 mr-2 text-muted-foreground" /> FAQ: {block.data.title}</>;
-        case 'timeline':
-            return <><History className="h-4 w-4 mr-2 text-muted-foreground" /> Timeline: {block.data.title}</>;
-        case 'stats-expanded':
-            return <><Activity className="h-4 w-4 mr-2 text-muted-foreground" /> Stats: {block.data.title}</>;
-        case 'cta-banner':
-            return <><Zap className="h-4 w-4 mr-2 text-muted-foreground" /> CTA Banner: {block.data.heading}</>;
-        case 'team-showcase':
-            return <><Users className="h-4 w-4 mr-2 text-muted-foreground" /> Team: {block.data.title}</>;
-        case 'video-embed':
-            return <><PlayCircle className="h-4 w-4 mr-2 text-muted-foreground" /> Video: {block.data.title}</>;
-        case 'map-location':
-            return <><MapPin className="h-4 w-4 mr-2 text-muted-foreground" /> Map: {block.data.title}</>;
-        default:
-            return `Unknown block: ${block.type}`;
+        case 'customHtml': return <><Code2 className="h-4 w-4 mr-2 text-muted-foreground" /> Custom HTML: {block.data.title}</>;
+        case 'custom-html': return <><Code2 className="h-4 w-4 mr-2 text-muted-foreground" /> Custom HTML: {block.data.title}</>;
+        case 'announcements': return <><Newspaper className="h-4 w-4 mr-2 text-muted-foreground" /> Announcements: {block.data.title}</>;
+        case 'testimonials': return <><MessageSquareQuote className="h-4 w-4 mr-2 text-muted-foreground" /> Testimonials: {block.data.title}</>;
+        case 'faq': return <><HelpCircle className="h-4 w-4 mr-2 text-muted-foreground" /> FAQ: {block.data.title}</>;
+        case 'timeline': return <><History className="h-4 w-4 mr-2 text-muted-foreground" /> Timeline: {block.data.title}</>;
+        case 'stats-expanded': return <><Activity className="h-4 w-4 mr-2 text-muted-foreground" /> Stats: {block.data.title}</>;
+        case 'cta-banner': return <><Zap className="h-4 w-4 mr-2 text-muted-foreground" /> CTA Banner: {block.data.heading}</>;
+        case 'team-showcase': return <><Users className="h-4 w-4 mr-2 text-muted-foreground" /> Team: {block.data.title}</>;
+        case 'video-embed': return <><PlayCircle className="h-4 w-4 mr-2 text-muted-foreground" /> Video: {block.data.title}</>;
+        case 'map-location': return <><MapPin className="h-4 w-4 mr-2 text-muted-foreground" /> Map: {block.data.title}</>;
+        case 'container': return <><Layers className="h-4 w-4 mr-2 text-muted-foreground" /> Container ({block.data.childBlocks?.length || 0} blocks)</>;
+        case 'grid': return <><GridIcon className="h-4 w-4 mr-2 text-muted-foreground" /> Grid ({block.data.columns} cols)</>;
+        case 'columns': return <><ColumnsIcon className="h-4 w-4 mr-2 text-muted-foreground" /> Columns (Split)</>;
+        case 'image-gallery': return <><ImagePlus className="h-4 w-4 mr-2 text-muted-foreground" /> Image Gallery: {block.data.title}</>;
+        case 'video-player': return <><PlayCircle className="h-4 w-4 mr-2 text-muted-foreground" /> Video Player: {block.data.title}</>;
+        case 'audio-player': return <><Music className="h-4 w-4 mr-2 text-muted-foreground" /> Audio Player: {block.data.title}</>;
+        case 'pdf-viewer': return <><FileText className="h-4 w-4 mr-2 text-muted-foreground" /> PDF Viewer: {block.data.title}</>;
+        case 'file-download': return <><List className="h-4 w-4 mr-2 text-muted-foreground" /> Downloads: {block.data.title}</>;
+        case 'embedded-map': return <><MapIcon className="h-4 w-4 mr-2 text-muted-foreground" /> Map: {block.data.title}</>;
+        case 'polls': return <><Activity className="h-4 w-4 mr-2 text-muted-foreground" /> Poll: {block.data.question}</>;
+        case 'quiz': return <><GraduationCap className="h-4 w-4 mr-2 text-muted-foreground" /> Quiz: {block.data.title}</>;
+        case 'calculator': return <><Calculator className="h-4 w-4 mr-2 text-muted-foreground" /> Calculator: {block.data.title}</>;
+        case 'calendar': return <><CalendarIcon className="h-4 w-4 mr-2 text-muted-foreground" /> Calendar: {block.data.title}</>;
+        case 'timetable': return <><Clock className="h-4 w-4 mr-2 text-muted-foreground" /> Timetable: {block.data.title}</>;
+        case 'search-system': return <><Search className="h-4 w-4 mr-2 text-muted-foreground" /> Search System</>;
+        case 'login': return <><Lock className="h-4 w-4 mr-2 text-muted-foreground" /> Login Form</>;
+        case 'register': return <><Users className="h-4 w-4 mr-2 text-muted-foreground" /> Register Form</>;
+        case 'profile-management': return <><Users className="h-4 w-4 mr-2 text-muted-foreground" /> Profile Management</>;
+        default: return <><Bookmark className="h-4 w-4 mr-2 text-muted-foreground" /> {block.type}</>;
     }
   }
 
@@ -117,144 +119,7 @@ function SortableBlockItem({ block, onEdit, onDelete, onToggleVisibility }: { bl
   );
 }
 
-function BlockEditorDialog({ block, open, onOpenChange, onUpdate }: { block: Block, open: boolean, onOpenChange: (open: boolean) => void, onUpdate: () => void }) {
-    const { toast } = useToast();
-    const [isSubmitting, setIsSubmitting] = useState(false);
 
-    let form: any;
-    let FormFieldsComponent: React.FC<{form: any}> = () => null;
-
-    if (block.type === 'hero') {
-        form = useForm({ resolver: zodResolver(heroBlockSchema), defaultValues: block.data });
-        FormFieldsComponent = ({form}) => (
-            <>
-                <FormField control={form.control} name="title" render={({ field }) => (
-                    <FormItem><FormLabel>Title</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="subtitle" render={({ field }) => (
-                    <FormItem><FormLabel>Subtitle</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="imageurl" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Hero Image</FormLabel>
-                      <AdminImageUploadField
-                        value={field.value}
-                        onChange={field.onChange}
-                        previewAlt={form.getValues('title') || 'Hero image preview'}
-                        folder="college-portal/blocks/hero"
-                      />
-                      <FormMessage />
-                    </FormItem>
-                )} />
-                <div className="grid grid-cols-2 gap-4">
-                    <FormField control={form.control} name="primaryCtaLabel" render={({ field }) => (
-                        <FormItem><FormLabel>Primary CTA Label</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="primaryCtaUrl" render={({ field }) => (
-                        <FormItem><FormLabel>Primary CTA URL</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                </div>
-                 <div className="grid grid-cols-2 gap-4">
-                    <FormField control={form.control} name="secondaryCtaLabel" render={({ field }) => (
-                        <FormItem><FormLabel>Secondary CTA Label</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                    <FormField control={form.control} name="secondaryCtaUrl" render={({ field }) => (
-                        <FormItem><FormLabel>Secondary CTA URL</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                </div>
-            </>
-        )
-    } else if (block.type === 'text') {
-        form = useForm({ resolver: zodResolver(textBlockSchema), defaultValues: block.data });
-        FormFieldsComponent = ({form}) => (
-             <>
-                <FormField control={form.control} name="title" render={({ field }) => (
-                    <FormItem><FormLabel>Title (Optional)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-                <FormField control={form.control} name="content" render={({ field }) => (
-                    <FormItem><FormLabel>Content (Markdown supported)</FormLabel><FormControl><Textarea className="min-h-[200px] font-mono" {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-            </>
-        )
-    } else if (block.type === 'image') {
-        form = useForm({ resolver: zodResolver(imageBlockSchema), defaultValues: block.data });
-        FormFieldsComponent = ({form}) => (
-             <>
-                <FormField control={form.control} name="imageUrl" render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Image</FormLabel>
-                      <AdminImageUploadField
-                        value={field.value}
-                        onChange={field.onChange}
-                        previewAlt={form.getValues('alt') || 'Image block preview'}
-                        folder="college-portal/blocks/image"
-                      />
-                      <FormMessage />
-                    </FormItem>
-                )} />
-                <FormField control={form.control} name="alt" render={({ field }) => (
-                    <FormItem><FormLabel>Alt Text</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                )} />
-            </>
-        )
-    } else if (block.type === 'announcements') {
-        return <AdminAnnouncements block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'testimonials') {
-        return <AdminTestimonials block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'faq') {
-        return <AdminFAQ block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'timeline') {
-        return <AdminTimeline block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'stats-expanded') {
-        return <AdminStatsExpanded block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'cta-banner') {
-        return <AdminCTABanner block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'team-showcase') {
-        return <AdminTeamShowcase block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'video-embed') {
-        return <AdminVideoEmbed block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    } else if (block.type === 'map-location') {
-        return <AdminMapLocation block={block} open={open} onOpenChange={onOpenChange} onUpdate={onUpdate} />;
-    }
-
-    const handleSave = async (data: any) => {
-        setIsSubmitting(true);
-        try {
-            await updateBlock(block.id, { data });
-            toast({ title: "Block saved!" });
-            onUpdate();
-            onOpenChange(false);
-        } catch (e) {
-            toast({ variant: 'destructive', title: 'Error', description: 'Failed to save block.' });
-        } finally {
-            setIsSubmitting(false);
-        }
-    }
-
-    if (!form) return null;
-
-    return (
-        <Dialog open={open} onOpenChange={onOpenChange}>
-            <DialogContent className="sm:max-w-2xl">
-                <DialogHeader>
-                    <DialogTitle>Edit {block.type} block</DialogTitle>
-                </DialogHeader>
-                <Form {...form}>
-                    <form onSubmit={form.handleSubmit(handleSave)} className="space-y-4 py-4">
-                        <FormFieldsComponent form={form} />
-                        <DialogFooter>
-                            <DialogClose asChild><Button type="button" variant="ghost">Cancel</Button></DialogClose>
-                            <Button type="submit" disabled={isSubmitting}>
-                                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                                Save Block
-                            </Button>
-                        </DialogFooter>
-                    </form>
-                </Form>
-            </DialogContent>
-        </Dialog>
-    )
-}
 
 export function AdminPageEditor({ page, open, onOpenChange, onUpdate }: { page: Page; open: boolean; onOpenChange: (open: boolean) => void; onUpdate: () => void }) {
   const [isLoading, setIsLoading] = useState(true);
@@ -309,9 +174,9 @@ export function AdminPageEditor({ page, open, onOpenChange, onUpdate }: { page: 
     const newOrder = blocks.length;
     let defaultData: any;
     switch(type) {
-        case 'hero': defaultData = { title: 'New Hero Section', subtitle: 'A stunning hero section to grab attention', imageurl: 'https://picsum.photos/seed/1/1200/800', primaryCtaLabel: 'Learn More', primaryCtaUrl: '/about' }; break;
+        case 'hero': defaultData = { title: 'New Hero Section', subtitle: 'A stunning hero section to grab attention', backgroundType: 'image', backgroundValue: 'https://picsum.photos/seed/1/1200/800', layout: 'centered', buttons: [] }; break;
         case 'text': defaultData = { content: '## New Text Block\n\nStart writing your content here. **Markdown** is supported!' }; break;
-        case 'image': defaultData = { imageUrl: `https://picsum.photos/seed/${Math.random()}/1200/400`, alt: 'Placeholder image' }; break;
+        case 'image': defaultData = { src: `https://picsum.photos/seed/${Math.random()}/1200/400`, alt: 'Placeholder image', width: 'large', alignment: 'center' }; break;
         case 'announcements': defaultData = { title: 'Announcements', announcements: [] }; break;
         case 'testimonials': defaultData = { title: 'What Our Community Says', subtitle: 'Real stories from our students', items: [] }; break;
         case 'faq': defaultData = { title: 'Frequently Asked Questions', items: [] }; break;
@@ -321,6 +186,25 @@ export function AdminPageEditor({ page, open, onOpenChange, onUpdate }: { page: 
         case 'team-showcase': defaultData = { title: 'Meet Our Visionaries', items: [] }; break;
         case 'video-embed': defaultData = { title: 'Experience Our Campus', videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ', thumbnailUrl: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200' }; break;
         case 'map-location': defaultData = { title: 'Find Us Here', address: '123 Academic Way', embedUrl: '' }; break;
+        case 'customHtml': defaultData = { title: 'Custom Code', htmlContent: '<div class="p-4 bg-primary/10 rounded-xl">Your custom HTML here</div>', sandboxed: false, wrapInContainer: true }; break;
+        case 'container': defaultData = { childBlocks: [] }; break;
+        case 'grid': defaultData = { columns: 3, childBlocks: [] }; break;
+        case 'columns': defaultData = { leftBlocks: [], rightBlocks: [] }; break;
+        case 'image-gallery': defaultData = { title: 'Photo Gallery', layout: 'grid', columns: 3, items: [] }; break;
+        case 'video-player': defaultData = { title: 'Watch Video', videoType: 'youtube', videoUrl: '' }; break;
+        case 'audio-player': defaultData = { title: 'Audio Library', tracks: [] }; break;
+        case 'pdf-viewer': defaultData = { title: 'Document Viewer', pdfUrl: '' }; break;
+        case 'file-download': defaultData = { title: 'Resource Downloads', items: [] }; break;
+        case 'embedded-map': defaultData = { title: 'Location Map', embedUrl: '' }; break;
+        case 'polls': defaultData = { question: 'What is your favorite feature?', options: [{label: 'Modular Blocks', color: '#3b82f6'}, {label: 'Dynamic Data', color: '#10b981'}] }; break;
+        case 'quiz': defaultData = { title: 'Knowledge Check', questions: [] }; break;
+        case 'calculator': defaultData = { title: 'Fee Calculator', calculatorType: 'basic' }; break;
+        case 'calendar': defaultData = { title: 'Events Calendar', dataSource: 'static', staticEvents: [] }; break;
+        case 'timetable': defaultData = { title: 'Weekly Schedule', days: ['Mon','Tue','Wed','Thu','Fri'], periods: [], cells: [] }; break;
+        case 'search-system': defaultData = { placeholder: 'Search something...', searchTargets: ['all'] }; break;
+        case 'login': defaultData = { title: 'Sign In', loginMethods: ['email-password'] }; break;
+        case 'register': defaultData = { title: 'Create Account', defaultRole: 'user' }; break;
+        case 'profile-management': defaultData = { title: 'My Account Settings' }; break;
         default: return;
     }
     
@@ -332,6 +216,18 @@ export function AdminPageEditor({ page, open, onOpenChange, onUpdate }: { page: 
         toast({ variant: 'destructive', title: 'Error', description: 'Failed to add block.' });
     }
   };
+
+  const handleBlockUpdate = async (data: any) => {
+    if (!editingBlock) return;
+    try {
+        await updateBlock(editingBlock.id, { data });
+        toast({ title: "Block saved!" });
+        fetchBlocks();
+        setEditingBlock(null);
+    } catch (e) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Failed to save block.' });
+    }
+  }
 
   const handleToggleBlockVisibility = async (block: Block) => {
       const newBlocks = blocks.map(b => b.id === block.id ? {...b, visible: !b.visible} : b);
@@ -419,20 +315,67 @@ export function AdminPageEditor({ page, open, onOpenChange, onUpdate }: { page: 
             </div>
 
             <div className="mt-6">
-                <h3 className="text-lg font-medium mb-2">Add New Block</h3>
-                <div className="mt-2 flex gap-2 flex-wrap">
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('hero')}><Film className="h-4 w-4 mr-2" />Hero</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('text')}><Pilcrow className="h-4 w-4 mr-2" />Text</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('image')}><ImageIcon className="h-4 w-4 mr-2" />Image</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('announcements')}><Newspaper className="h-4 w-4 mr-2" />Announcements</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('testimonials')}><MessageSquareQuote className="h-4 w-4 mr-2" />Testimonials</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('faq')}><HelpCircle className="h-4 w-4 mr-2" />FAQ</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('timeline')}><History className="h-4 w-4 mr-2" />Timeline</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('stats-expanded')}><Activity className="h-4 w-4 mr-2" />Stats</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('cta-banner')}><Zap className="h-4 w-4 mr-2" />CTA</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('team-showcase')}><Users className="h-4 w-4 mr-2" />Team</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('video-embed')}><PlayCircle className="h-4 w-4 mr-2" />Video</Button>
-                    <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('map-location')}><MapPin className="h-4 w-4 mr-2" />Map</Button>
+                <h3 className="text-lg font-medium mb-4 pb-2 border-b">Add New Block</h3>
+                
+                <div className="space-y-6">
+                  {/* Basic Blocks */}
+                  <div>
+                    <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">Core Blocks</h4>
+                    <div className="flex gap-2 flex-wrap">
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('hero')}><Film className="h-4 w-4 mr-2" />Hero</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('text')}><Pilcrow className="h-4 w-4 mr-2" />Text</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('image')}><ImageIcon className="h-4 w-4 mr-2" />Image</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('announcements')}><Newspaper className="h-4 w-4 mr-2" />Announcements</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('testimonials')}><MessageSquareQuote className="h-4 w-4 mr-2" />Testimonials</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('faq')}><HelpCircle className="h-4 w-4 mr-2" />FAQ</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('timeline')}><History className="h-4 w-4 mr-2" />Timeline</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('stats-expanded')}><Activity className="h-4 w-4 mr-2" />Stats</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('cta-banner')}><Zap className="h-4 w-4 mr-2" />CTA</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('team-showcase')}><Users className="h-4 w-4 mr-2" />Team</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('video-embed')}><PlayCircle className="h-4 w-4 mr-2" />Video</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('map-location')}><MapPin className="h-4 w-4 mr-2" />Map</Button>
+                    </div>
+                  </div>
+
+                  {/* Media & Layout */}
+                  <div>
+                    <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">Media & Layout</h4>
+                    <div className="flex gap-2 flex-wrap">
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('image-gallery')}><ImagePlus className="h-4 w-4 mr-2" />Gallery</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('video-player')}><PlayCircle className="h-4 w-4 mr-2" />Player</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('audio-player')}><Music className="h-4 w-4 mr-2" />Audio</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('pdf-viewer')}><FileText className="h-4 w-4 mr-2" />PDF</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('file-download')}><List className="h-4 w-4 mr-2" />Downloads</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('embedded-map')}><MapIcon className="h-4 w-4 mr-2" />Map Pin</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('container')}><Layers className="h-4 w-4 mr-2" />Container</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('grid')}><GridIcon className="h-4 w-4 mr-2" />Grid</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('columns')}><ColumnsIcon className="h-4 w-4 mr-2" />Columns</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('customHtml')}><Code2 className="h-4 w-4 mr-2" />Custom HTML</Button>
+                    </div>
+                  </div>
+
+                  {/* Interactive & Functional */}
+                  <div>
+                    <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">Interactive & Data</h4>
+                    <div className="flex gap-2 flex-wrap">
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('polls')}><Activity className="h-4 w-4 mr-2" />Polls</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('quiz')}><GraduationCap className="h-4 w-4 mr-2" />Quiz</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('calculator')}><Calculator className="h-4 w-4 mr-2" />Calculator</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('calendar')}><CalendarIcon className="h-4 w-4 mr-2" />Calendar</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('timetable')}><Clock className="h-4 w-4 mr-2" />Timetable</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('search-system')}><Search className="h-4 w-4 mr-2" />Search</Button>
+                    </div>
+                  </div>
+
+                  {/* Auth Blocks */}
+                  <div>
+                    <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-3">Authentication</h4>
+                    <div className="flex gap-2 flex-wrap">
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('login')}><Lock className="h-4 w-4 mr-2" />Login</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('register')}><Users className="h-4 w-4 mr-2" />Register</Button>
+                      <Button type="button" variant="outline" size="sm" onClick={() => handleAddBlock('profile-management')}><Users className="h-4 w-4 mr-2" />Profile</Button>
+                    </div>
+                  </div>
                 </div>
             </div>
         </div>
@@ -449,7 +392,7 @@ export function AdminPageEditor({ page, open, onOpenChange, onUpdate }: { page: 
                 block={editingBlock} 
                 open={!!editingBlock} 
                 onOpenChange={(isOpen) => !isOpen && setEditingBlock(null)}
-                onUpdate={fetchBlocks}
+                onUpdate={handleBlockUpdate}
             />
         )}
         <AlertDialog open={!!deleteBlockConfirm} onOpenChange={(isOpen) => !isOpen && setDeleteBlockConfirm(null)}>

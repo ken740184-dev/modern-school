@@ -2,7 +2,7 @@
 import { getAdminDb } from '@/firebase/server-init';
 import { revalidatePath, unstable_cache } from 'next/cache';
 
-export type Theme = 'theme1' | 'theme2' | 'theme3';
+export type Theme = 'theme1' | 'theme2' | 'theme3' | 'theme4';
 
 export interface AppearanceSettings {
   theme: Theme;

@@ -42,7 +42,8 @@ export default async function RootLayout({
           dmSans.variable,
           bebasNeue.variable,
           manrope.variable,
-          themeClass
+          themeClass,
+          themeClass === 'theme2' && 'dark'
         )}
       >
         <div className="relative flex min-h-screen flex-col">

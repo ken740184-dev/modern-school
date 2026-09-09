@@ -50,10 +50,11 @@ export function FAQBlock({
       {style === 'accordion' ? (
         <div className="space-y-4">
           {items.map((item, i) => (
-            <div key={i} className="border border-border rounded-xl overflow-hidden bg-white/5 backdrop-blur-sm">
+            <div key={i} className="border border-border rounded-xl overflow-hidden bg-card text-card-foreground backdrop-blur-sm">
               <button 
                 onClick={() => toggleIndex(i)}
-                className="w-full p-6 text-left flex justify-between items-center hover:bg-white/5 transition-colors"
+                suppressHydrationWarning
+                className="w-full p-6 text-left flex justify-between items-center hover:bg-muted/50 transition-colors"
               >
                 <span className="font-bold text-lg">{item.question}</span>
                 <ChevronDown className={cn("w-5 h-5 transition-transform duration-300", openIndexes.includes(i) && "rotate-180")} />
@@ -79,7 +80,7 @@ export function FAQBlock({
       ) : (
         <div className="grid md:grid-cols-2 gap-8">
           {items.map((item, i) => (
-            <div key={i} className="p-6 rounded-2xl bg-white/5 border border-border/30">
+            <div key={i} className="p-6 rounded-2xl bg-card text-card-foreground border border-border">
               <h4 className="font-bold text-lg mb-3 flex gap-3">
                 <span className="text-accent-color font-extrabold">Q.</span>
                 {item.question}

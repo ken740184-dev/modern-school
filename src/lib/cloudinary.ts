@@ -40,7 +40,7 @@ export async function uploadImageToCloudinary(file: File, folder = 'college-port
   formData.append('api_key', apiKey);
   formData.append('signature', signature);
 
-  const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/upload`, {
+  const response = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/auto/upload`, {
     method: 'POST',
     body: formData,
   });

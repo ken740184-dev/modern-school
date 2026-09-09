@@ -14,7 +14,7 @@ import { getPageBySlug, type Page } from '@/firebase/services/pages';
 import { v4 as uuidv4 } from 'uuid';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, GripVertical, Edit, Trash2, Image as ImageIcon, Pilcrow, Film, Newspaper, MessageSquareQuote, HelpCircle, History, Activity, Zap, Users, PlayCircle, MapPin, Layout, Grid as GridIcon, Columns as ColumnsIcon, Bookmark, List, ChevronRight, Layers, Split, ImagePlus } from 'lucide-react';
+import { Loader2, GripVertical, Edit, Trash2, Image as ImageIcon, ImagePlus, Pilcrow, Film, Newspaper, MessageSquareQuote, HelpCircle, History, Activity, Zap, Users, PlayCircle, MapPin, Layout, Grid as GridIcon, Columns as ColumnsIcon, Bookmark, List, ChevronRight, Layers, Code2, Type, Split } from 'lucide-react';
 import { Switch } from '@/components/ui/switch';
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from '../ui/alert-dialog';
 import { BlockEditorDialog } from './BlockEditorDialog';
@@ -223,6 +223,8 @@ export function AdminGlimpsesBlocks() {
                     <BlockAdder type="image-layout" icon={<ImagePlus className="w-4 h-4" />} label="Mosaic/Bento" onClick={handleAddBlock} />
                     <BlockAdder type="Glimpses" icon={<ImageIcon className="w-4 h-4" />} label="Filterable Glimpses" onClick={handleAddBlock} />
                     <BlockAdder type="heading" icon={<Pilcrow className="w-4 h-4" />} label="Heading" onClick={handleAddBlock} />
+                    <BlockAdder type="text" icon={<Type className="w-4 h-4" />} label="Text (Rich)" onClick={handleAddBlock} />
+                    <BlockAdder type="customHtml" icon={<Code2 className="w-4 h-4" />} label="Custom HTML" onClick={handleAddBlock} />
                     <BlockAdder type="paragraph" icon={<List className="w-4 h-4" />} label="Text" onClick={handleAddBlock} />
                     <BlockAdder type="section" icon={<Layers className="w-4 h-4" />} label="Section Wrap" onClick={handleAddBlock} />
                 </div>

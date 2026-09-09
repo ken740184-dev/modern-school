@@ -76,7 +76,7 @@ export function CardsGrid({
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: i * 0.1 }}
             className={cn(
-              "card-premium group overflow-hidden bg-white/5 border border-border/50 rounded-2xl transition-all duration-300",
+              "card-premium group overflow-hidden bg-card text-card-foreground border border-border rounded-2xl transition-all duration-300",
               hoverClass,
               cardStyle === 'horizontal' ? "flex flex-col md:flex-row text-left" : "flex flex-col text-left"
             )}

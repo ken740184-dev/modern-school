@@ -32,7 +32,12 @@ export function AdminTheme() {
       setActiveTheme(selectedTheme);
       toast({
         title: 'Theme Applied',
-        description: `Successfully switched to ${selectedTheme === 'theme1' ? 'Classic Clean' : 'Professional Dark'}.`,
+        description: `Successfully switched to ${
+          selectedTheme === 'theme1' ? 'Classic Clean' : 
+          selectedTheme === 'theme2' ? 'Professional Dark' : 
+          selectedTheme === 'theme3' ? 'Professional Light' : 
+          'Elegance Cream'
+        }.`,
       });
     } catch (error) {
       toast({
@@ -143,6 +148,39 @@ export function AdminTheme() {
             </div>
             {selectedTheme === 'theme3' && (
               <div className="rounded-full bg-primary p-1 text-primary-foreground">
+                <Check className="h-4 w-4" />
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Theme 4 Card (Elegance Cream) */}
+        <div
+          onClick={() => setSelectedTheme('theme4')}
+          className={cn(
+            'group relative cursor-pointer overflow-hidden rounded-xl border-2 transition-all hover:shadow-lg',
+            selectedTheme === 'theme4' ? 'border-primary' : 'border-border hover:border-muted-foreground'
+          )}
+        >
+          <div className="bg-[#F7F4EF] p-6 aspect-[16/10] flex flex-col gap-4 border-b border-gray-200">
+             <div className="flex gap-2">
+                <div className="h-4 w-12 bg-[#C0272D]/10 rounded border border-[#C0272D]/20" />
+                <div className="h-4 w-12 bg-[#1B2B4B]/10 rounded" />
+             </div>
+             <div className="space-y-2">
+                <div className="h-10 w-full bg-[#1B2B4B] rounded" />
+                <div className="h-3 w-full bg-[#4a5568]/20 rounded" />
+                <div className="h-3 w-2/3 bg-[#4a5568]/20 rounded" />
+             </div>
+             <div className="mt-auto h-10 w-32 bg-[#C0272D] rounded-md shadow-md" />
+          </div>
+          <div className="bg-[#FDFAF6] p-4 flex items-center justify-between text-[#1B2B4B]">
+            <div>
+                <p className="font-semibold text-[#1B2B4B]">Elegance Cream</p>
+                <p className="text-xs text-[#4a5568] font-body">Classic University style, warm cream & navy</p>
+            </div>
+            {selectedTheme === 'theme4' && (
+              <div className="rounded-full bg-[#C0272D] p-1 text-white">
                 <Check className="h-4 w-4" />
               </div>
             )}

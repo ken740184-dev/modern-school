@@ -39,6 +39,12 @@ export function AdminImageUploadField({
 
   const previewSrc = useMemo(() => localPreview || value || '', [localPreview, value]);
 
+  const isVideo = useMemo(() => {
+    if (!previewSrc) return false;
+    const lower = previewSrc.toLowerCase();
+    return lower.includes('.mp4') || lower.includes('.webm') || lower.includes('.ogg') || lower.includes('.mov') || previewSrc.startsWith('data:video');
+  }, [previewSrc]);
+
   const handleFileChange = async (file: File | null) => {
     setSelectedFile(file);
 
@@ -64,7 +70,7 @@ export function AdminImageUploadField({
 
       onChange(payload.secureUrl);
       toast({
-        title: 'Image Uploaded',
+        title: 'File Uploaded',
         description: 'Cloudinary upload finished successfully.',
       });
     } catch (error) {
@@ -83,15 +89,15 @@ export function AdminImageUploadField({
       <div className="rounded-lg border border-dashed p-4">
         <div className="mb-3 flex items-center gap-2 text-sm font-medium">
           <ImagePlus className="h-4 w-4 text-primary" />
-          Upload image file
+          Upload image or video file
         </div>
         <Input
           type="file"
-          accept="image/*"
+          accept="image/*,video/*"
           onChange={(e) => handleFileChange(e.target.files?.[0] || null)}
         />
         <p className="mt-2 text-sm text-muted-foreground">
-          Choose a file to upload to Cloudinary, or paste an image URL below.
+          Choose a file to upload to Cloudinary, or paste a URL below.
         </p>
       </div>
 
@@ -112,12 +118,21 @@ export function AdminImageUploadField({
               Clear
             </Button>
           </div>
-          <div className="overflow-hidden rounded-md border bg-muted/30">
-            <img
-              src={previewSrc}
-              alt={previewAlt}
-              className="h-48 w-full object-cover"
-            />
+          <div className="overflow-hidden rounded-md border bg-muted/30 flex justify-center items-center">
+            {isVideo ? (
+              <video
+                src={previewSrc}
+                controls
+                muted
+                className="h-48 w-full object-cover"
+              />
+            ) : (
+              <img
+                src={previewSrc}
+                alt={previewAlt}
+                className="h-48 w-full object-cover"
+              />
+            )}
           </div>
         </div>
       ) : null}

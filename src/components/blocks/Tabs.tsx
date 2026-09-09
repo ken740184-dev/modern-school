@@ -35,6 +35,7 @@ export function Tabs({
           <button
             key={i}
             onClick={() => setActiveTab(i)}
+            suppressHydrationWarning
             className={cn(
               "px-6 py-2 font-bold transition-all relative",
               tabStyle === 'underline' && (activeTab === i ? "text-accent-color" : "text-muted-foreground"),

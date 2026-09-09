@@ -45,10 +45,11 @@ export function AccordionLayout({
             "overflow-hidden",
             style === 'bordered' && "border border-border rounded-2xl",
             style === 'minimal' && "border-b border-border rounded-none",
-            style === 'filled' && "bg-white/5 rounded-2xl"
+            style === 'filled' && "bg-card text-card-foreground border border-border rounded-2xl"
           )}>
             <button 
               onClick={() => toggle(i)}
+              suppressHydrationWarning
               className="w-full p-6 text-left flex justify-between items-center group transition-all"
             >
               <span className="font-bold text-lg">{item.title}</span>

@@ -64,7 +64,7 @@ export function TimelineBlock({
               )} style={{ backgroundColor: item.color }} />
 
               <div className={cn(
-                "w-full md:w-[45%] p-8 card-premium bg-white/5 border border-border/50 rounded-2xl relative",
+                "w-full md:w-[45%] p-8 card-premium bg-card text-card-foreground border border-border rounded-2xl relative",
                 layout === 'vertical-center' ? "" : "text-left"
               )}>
                 <span className="inline-block px-4 py-1 rounded-full bg-accent-color/10 text-accent-color font-bold text-sm mb-4" style={{ color: item.color, backgroundColor: `${item.color}15` }}>

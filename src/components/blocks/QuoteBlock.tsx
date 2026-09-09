@@ -51,7 +51,7 @@ export function QuoteBlock({
   if (style === 'card') {
     return (
       <section className="py-12 px-6 flex justify-center" style={{ backgroundColor: background }}>
-        <div className="max-w-2xl p-10 relative overflow-hidden bg-white dark:bg-gray-900 border shadow-lg rounded-2xl">
+        <div className="max-w-2xl p-10 relative overflow-hidden bg-card text-card-foreground border border-border shadow-lg rounded-2xl">
           <div className="absolute top-0 left-0 w-2 h-full" style={{ backgroundColor: accent }} />
           {rating && (
             <div className="flex gap-1 mb-4">

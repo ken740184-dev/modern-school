@@ -35,6 +35,7 @@ function CountUp({ end, duration = 2000, suffix = "" }: { end: number, duration?
 export function StatsExpandedBlock({ title, subtitle, items, theme }: any) {
   const isTheme2 = theme === 'theme2';
   const isTheme3 = theme === 'theme3';
+  const isTheme4 = theme === 'theme4';
 
   const displayItems = items || [
     { number: '1200', label: 'Cadets', iconName: 'Users' },
@@ -45,14 +46,14 @@ export function StatsExpandedBlock({ title, subtitle, items, theme }: any) {
   return (
     <section className={cn(
       "py-20 md:py-32",
-      isTheme2 ? "bg-[#0d1b3e]" : isTheme3 ? "bg-white" : "bg-primary text-primary-foreground"
+      isTheme2 ? "bg-[#0d1b3e]" : isTheme3 ? "bg-white" : isTheme4 ? "bg-transparent text-[#1B2B4B] py-12" : "bg-primary text-primary-foreground"
     )}>
       <div className="container mx-auto px-4">
         {(title || subtitle) && (
           <div className="text-center mb-20 space-y-4">
              <h2 className={cn(
                "text-4xl md:text-6xl font-bold tracking-tight font-headline",
-               isTheme2 ? "text-white" : isTheme3 ? "text-navy uppercase" : "text-white"
+               isTheme2 ? "text-white" : isTheme3 ? "text-navy uppercase" : isTheme4 ? "text-[#1B2B4B]" : "text-white"
              )}>
                {title || 'Numbers that Define Us'}
              </h2>
@@ -72,26 +73,31 @@ export function StatsExpandedBlock({ title, subtitle, items, theme }: any) {
                 className={cn(
                   "p-10 text-center transition-all duration-500 group",
                   isTheme2 ? "bg-white/5 border border-white/10 rounded-3xl" : 
-                  isTheme3 ? "bg-[#f4f6f9] border-b-4 border-[#cc2936] rounded-none" : "bg-white/10 rounded-2xl"
+                  isTheme3 ? "bg-[#f4f6f9] border-b-4 border-[#cc2936] rounded-none" : 
+                  isTheme4 ? "bg-[#FDFAF6] border border-[#1B2B4B]/10 rounded-2xl shadow-md hover:border-[#D4A853] hover:shadow-lg hover:-translate-y-1" :
+                  "bg-white/10 rounded-2xl"
                 )}
               >
                 <div className={cn(
                   "mb-8 inline-flex p-4 rounded-2xl",
                   isTheme2 ? "bg-indigo-500/20 text-indigo-400" : 
-                  isTheme3 ? "bg-navy text-white" : "bg-white/20 text-white"
+                  isTheme3 ? "bg-navy text-white" : 
+                  isTheme4 ? "bg-[#FDFAF6] text-[#C0272D] border border-[#1B2B4B]/10" :
+                  "bg-white/20 text-white"
                 )}>
                   <Icon className="h-8 w-8" />
                 </div>
                 
                 <div className={cn(
                   "text-5xl md:text-7xl font-bold mb-4 font-headline",
-                  isTheme2 ? "text-white" : isTheme3 ? "text-navy" : "text-white"
+                  isTheme2 ? "text-white" : isTheme3 ? "text-navy" : isTheme4 ? "text-[#1B2B4B]" : "text-white"
                 )}>
                   <CountUp end={numValue} suffix={suffix} />
                 </div>
 
                 <div className={cn(
-                  "text-xs uppercase tracking-[0.3em] font-bold opacity-80"
+                  "text-xs uppercase tracking-[0.3em] font-bold opacity-80",
+                  isTheme4 && "text-[#1B2B4B]/80 font-headline"
                 )}>
                   {item.label}
                 </div>

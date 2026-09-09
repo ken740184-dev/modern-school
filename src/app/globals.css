@@ -59,8 +59,89 @@
   }
 }
 
-/* Theme 2: Professional (Navy/Red) */
+/* Theme 2: Dark Premium (Indigo) */
 .theme2 {
+  --background: 225 50% 8%;
+  --foreground: 210 40% 98%;
+  --surface: #111827;
+  --surface-2: #1f2937;
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --text-primary: #f9fafb;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  --border: 217.2 32.6% 17.5%;
+  --border-accent: rgba(99, 102, 241, 0.5);
+
+  /* Map to standard variables for Shadcn components */
+  --primary: 226 82% 67%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 217.2 32.6% 17.5%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217.2 32.6% 17.5%;
+  --muted-foreground: 215 27.9% 60%;
+  --card: 225 50% 8%;
+  --card-foreground: 210 40% 98%;
+  --popover: 225 50% 8%;
+  --popover-foreground: 210 40% 98%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 226 82% 67%;
+  
+  background-color: hsl(var(--background));
+  color: var(--text-primary);
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+.theme2 h1,
+.theme2 h2,
+.theme2 h3,
+.theme2 h4,
+.theme2 h5,
+.theme2 h6,
+.theme2 .font-headline {
+  font-family: var(--font-playfair), serif;
+}
+
+.theme2 .font-body {
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+/* Global Micro-interactions for Theme 2 */
+.theme2 * {
+  transition: all 0.2s ease;
+}
+
+.theme2 .btn-premium {
+  background: linear-gradient(to right, #6366f1, #a855f7);
+  border-radius: 9999px;
+  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.theme2 .btn-premium:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
+}
+
+.theme2 .card-premium {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.theme2 .card-premium:hover {
+  transform: translateY(-4px);
+  border-color: var(--border-accent);
+  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
+}
+
+.theme2 .glass-nav {
+  background-color: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Theme 3: Professional (Navy/Red) */
+.theme3 {
   --background: 0 0% 100%;
   --foreground: 222.2 47.4% 11.2%;
   
@@ -79,6 +160,10 @@
   
   --muted: 210 40% 96.1%;
   --muted-foreground: 215.4 16.3% 46.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 47.4% 11.2%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 47.4% 11.2%;
   
   --accent-color: 354 67% 48%;
   --accent-foreground: 210 40% 98%;
@@ -97,98 +182,22 @@
   --font-body: var(--font-manrope), sans-serif;
 }
 
-.theme2 .font-headline {
+.theme3 .font-headline {
   font-family: var(--font-headline);
   letter-spacing: 0.05em;
 }
 
-.theme2 .font-body {
+.theme3 .font-body {
   font-family: var(--font-body);
 }
 
-.theme2 h1, .theme2 h2, .theme2 h3, .theme2 h4, .theme2 h5, .theme2 h6 {
+.theme3 h1, .theme3 h2, .theme3 h3, .theme3 h4, .theme3 h5, .theme3 h6 {
   font-family: var(--font-headline);
 }
 
-.theme2 body {
+.theme3 body {
   font-family: var(--font-body);
   color: var(--text-primary);
-}
-
-/* Theme 3: Dark Premium (Indigo) */
-.theme3 {
-  --background: #0a0f1e;
-  --foreground: 210 40% 98%;
-  --surface: #111827;
-  --surface-2: #1f2937;
-  --accent: #6366f1;
-  --accent-hover: #4f46e5;
-  --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
-  --text-muted: #6b7280;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-accent: rgba(99, 102, 241, 0.5);
-
-  /* Map to standard variables for Shadcn components */
-  --primary: 226 82% 67%;
-  --primary-foreground: 210 40% 98%;
-  --secondary: 217.2 32.6% 17.5%;
-  --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;
-  --muted-foreground: 215 27.9% 60%;
-  --ring: 226 82% 67%;
-  
-  background-color: var(--background);
-  color: var(--text-primary);
-  font-family: var(--font-dm-sans), sans-serif;
-}
-
-.theme3 h1,
-.theme3 h2,
-.theme3 h3,
-.theme3 h4,
-.theme3 h5,
-.theme3 h6,
-.theme3 .font-headline {
-  font-family: var(--font-playfair), serif;
-}
-
-.theme3 .font-body {
-  font-family: var(--font-dm-sans), sans-serif;
-}
-
-/* Global Micro-interactions for Theme 3 */
-.theme3 * {
-  transition: all 0.2s ease;
-}
-
-.theme3 .btn-premium {
-  background: linear-gradient(to right, #6366f1, #a855f7);
-  border-radius: 9999px;
-  box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-}
-
-.theme3 .btn-premium:hover {
-  transform: scale(1.02);
-  box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4);
-}
-
-.theme3 .card-premium {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-}
-
-.theme3 .card-premium:hover {
-  transform: translateY(-4px);
-  border-color: var(--border-accent);
-  box-shadow: 0 10px 30px -10px rgba(99, 102, 241, 0.3);
-}
-
-.theme3 .glass-nav {
-  background-color: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
 }
 
 @layer base {
@@ -212,3 +221,272 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
+
+/* Theme 4: Elegance Cream (Navy / Crimson / Gold) */
+.theme4 {
+  --background: 38 30% 95%; /* #F7F4EF (Cream) */
+  --foreground: 220 47% 20%; /* #1B2B4B (Navy) */
+  
+  --surface: 37 32% 98%; /* #FDFAF6 (Warm White) */
+  --surface-2: 0 0% 100%; /* #FFFFFF */
+  --card: 37 32% 98%;
+  --card-foreground: 220 47% 20%;
+  --popover: 37 32% 98%;
+  --popover-foreground: 220 47% 20%;
+  
+  --primary: 358 66% 45%; /* Crimson #C0272D */
+  --primary-foreground: 38 30% 97%;
+  
+  --secondary: 220 36% 27%; /* Navy mid #2d3f5f */
+  --secondary-foreground: 38 30% 97%;
+  
+  --muted: 38 30% 90%;
+  --muted-foreground: 220 15% 45%;
+  
+  --accent: 41 58% 58%; /* Gold #D4A853 */
+  --accent-foreground: 220 47% 20%;
+  
+  --border: 220 47% 20% / 0.1;
+  --input: 220 47% 20% / 0.1;
+  --ring: 358 66% 45%;
+  
+  --radius: 0.75rem;
+
+  --text-primary: #1B2B4B;
+  --text-secondary: #2d3f5f;
+  --text-muted: #4a5568;
+  
+  --font-headline: var(--font-playfair), serif;
+  --font-body: var(--font-dm-sans), sans-serif;
+  
+  background-color: #F7F4EF;
+  color: #1B2B4B;
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+.theme4 h1,
+.theme4 h2,
+.theme4 h3,
+.theme4 h4,
+.theme4 h5,
+.theme4 h6 {
+  font-family: var(--font-playfair), serif;
+}
+
+.theme4 .font-headline {
+  font-family: var(--font-playfair), serif;
+}
+
+.theme4 .font-body {
+  font-family: var(--font-dm-sans), sans-serif;
+}
+
+/* Global Micro-interactions and Card styling for Theme 4 to remove dull white backgrounds */
+.theme4 * {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Card premium overrides in Theme 4 */
+.theme4 .card-premium,
+.theme4 .card,
+.theme4 [class*="card-premium"],
+.theme4 .bg-white\/5,
+.theme4 .bg-card {
+  background-color: #FDFAF6 !important;
+  border: 1px solid rgba(27, 43, 75, 0.1) !important;
+  border-radius: 1rem !important;
+  box-shadow: 0 4px 20px rgba(27, 43, 75, 0.04) !important;
+  color: #1B2B4B !important;
+}
+
+.theme4 .card-premium:hover,
+.theme4 .card:hover,
+.theme4 [class*="card-premium"]:hover,
+.theme4 .bg-white\/5:hover,
+.theme4 .bg-card:hover {
+  transform: translateY(-5px);
+  border-color: #D4A853 !important;
+  box-shadow: 0 12px 30px rgba(27, 43, 75, 0.08) !important;
+}
+
+.theme4 .card-premium p,
+.theme4 .card p,
+.theme4 .bg-white\/5 p,
+.theme4 .text-muted-foreground {
+  color: #4a5568 !important;
+}
+
+.theme4 .text-primary,
+.theme4 .link-primary {
+  color: #C0272D !important;
+}
+
+.theme4 .bg-primary {
+  background-color: #C0272D !important;
+  color: #FDFAF6 !important;
+}
+
+.theme4 .bg-primary:hover {
+  background-color: #e63946 !important;
+}
+
+/* Custom premium divider for headers in Theme 4 */
+.theme4 .divider-line {
+  background-color: rgba(27, 43, 75, 0.15) !important;
+}
+
+.theme4 .divider-text {
+  font-family: var(--font-playfair), serif;
+  color: #1B2B4B;
+  font-weight: 700;
+}
+
+/* ==========================================
+   Three-Color Block Background Strategy
+   ========================================== */
+
+/* Theme 1 / Default (Classic Clean) */
+.block-bg-default {
+  background-color: transparent;
+}
+.block-bg-secondary {
+  background-color: #f1f5f9; /* Slate 100 (more distinct than Slate 50) */
+  color: #0f172a;
+}
+.block-bg-accent {
+  background-color: #0f172a; /* Slate 900 */
+  color: #ffffff;
+}
+
+/* Theme 2 (Professional Dark) overrides */
+.theme2 .block-bg-default {
+  background-color: transparent;
+}
+.theme2 .block-bg-secondary {
+  background-color: #111827; /* Dark Gray / Tailwind gray-900 */
+  color: #f9fafb;
+}
+.theme2 .block-bg-accent {
+  background-color: #1e1b4b; /* Deep Indigo Dark */
+  color: #ffffff;
+}
+
+/* Theme 3 (Professional Light) overrides */
+.theme3 .block-bg-default {
+  background-color: transparent;
+}
+.theme3 .block-bg-secondary {
+  background-color: #e2e8f0; /* Slate 200 (clearly distinct from White) */
+  color: #0f172a;
+}
+.theme3 .block-bg-accent {
+  background-color: #0d1b3e; /* Navy Accent */
+  color: #ffffff;
+}
+
+/* Theme 4 (Elegance Cream) overrides */
+.theme4 .block-bg-default {
+  background-color: transparent;
+}
+.theme4 .block-bg-secondary {
+  background-color: #FDFAF6; /* Warm White */
+  color: #1B2B4B;
+}
+.theme4 .block-bg-accent {
+  background-color: #1B2B4B; /* Navy background */
+  color: #FDFAF6;
+}
+
+/* Ensure proper typography inheritance for high contrast accent blocks */
+.block-bg-accent h1,
+.block-bg-accent h2,
+.block-bg-accent h3,
+.block-bg-accent h4,
+.block-bg-accent h5,
+.block-bg-accent h6,
+.block-bg-accent p,
+.block-bg-accent span,
+.block-bg-accent div:not([class*="card"]):not([class*="bg-"]):not([class*="border"]),
+.block-bg-accent li,
+.block-bg-accent label,
+.block-bg-accent a:not([class*="button"]),
+.block-bg-accent td,
+.block-bg-accent th {
+  color: inherit !important;
+}
+
+.block-bg-accent .text-muted-foreground,
+.block-bg-accent .text-gray-500,
+.block-bg-accent .text-gray-400 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Ensure proper typography inheritance for dark secondary blocks */
+.theme2 .block-bg-secondary h1,
+.theme2 .block-bg-secondary h2,
+.theme2 .block-bg-secondary h3,
+.theme2 .block-bg-secondary h4,
+.theme2 .block-bg-secondary h5,
+.theme2 .block-bg-secondary h6,
+.theme2 .block-bg-secondary p,
+.theme2 .block-bg-secondary span,
+.theme2 .block-bg-secondary div:not([class*="card"]):not([class*="bg-"]):not([class*="border"]),
+.theme2 .block-bg-secondary li,
+.theme2 .block-bg-secondary label,
+.theme2 .block-bg-secondary a:not([class*="button"]),
+.theme2 .block-bg-secondary td,
+.theme2 .block-bg-secondary th {
+  color: inherit !important;
+}
+
+.theme2 .block-bg-secondary .text-muted-foreground,
+.theme2 .block-bg-secondary .text-gray-500,
+.theme2 .block-bg-secondary .text-gray-400 {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Premium glassmorphic cards inside dark blocks */
+.block-bg-accent .card,
+.block-bg-accent .card-premium,
+.block-bg-accent .bg-card,
+.block-bg-accent .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
+  color: #ffffff !important;
+}
+
+.block-bg-accent .card:hover,
+.block-bg-accent .card-premium:hover,
+.block-bg-accent .bg-card:hover,
+.block-bg-accent .bg-white\/5:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6) !important;
+  transform: translateY(-4px);
+}
+
+.theme2 .block-bg-secondary .card,
+.theme2 .block-bg-secondary .card-premium,
+.theme2 .block-bg-secondary .bg-card,
+.theme2 .block-bg-secondary .bg-white\/5 {
+  background: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5) !important;
+  color: #ffffff !important;
+}
+
+.theme2 .block-bg-secondary .card:hover,
+.theme2 .block-bg-secondary .card-premium:hover,
+.theme2 .block-bg-secondary .bg-card:hover,
+.theme2 .block-bg-secondary .bg-white\/5:hover {
+  background: rgba(255, 255, 255, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6) !important;
+  transform: translateY(-4px);
+}
+

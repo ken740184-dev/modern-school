@@ -14,7 +14,11 @@ import { AdminTeam } from '@/components/admin/admin-team';
 import { AdminFaculty } from '@/components/admin/admin-faculty';
 import { AdminTheme } from '@/components/admin/admin-theme';
 import { AdminUserManagement } from '@/components/admin/admin-user-management';
-import { LayoutGrid, Milestone, Home, Building2, ToyBrick, ImageIcon, Calendar, UserSquare, Users, Palette } from 'lucide-react';
+import { AdminNotices } from '@/components/admin/admin-notices';
+import { AdminBlog } from '@/components/admin/admin-blog';
+import { AdminAchievements } from '@/components/admin/admin-achievements';
+import { AdminCourses } from '@/components/admin/admin-courses';
+import { LayoutGrid, Milestone, Home, Building2, ToyBrick, ImageIcon, Calendar, UserSquare, Users, Palette, Bell, BookOpen, Trophy, GraduationCap } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function AdminDashboardPage() {
@@ -40,7 +44,8 @@ export default function AdminDashboardPage() {
        </div>
       
       <Tabs defaultValue="homepage" className="w-full">
-        <TabsList className="grid w-full grid-cols-1 md:grid-cols-10">
+        <div className="w-full overflow-x-auto pb-1">
+          <TabsList className="flex w-max min-w-full h-auto gap-1 p-1">
           <TabsTrigger value="homepage">
             <Home className="mr-2 h-4 w-4" />
             Homepage
@@ -81,7 +86,24 @@ export default function AdminDashboardPage() {
             <Milestone className="mr-2 h-4 w-4" />
             Footer
           </TabsTrigger>
-        </TabsList>
+          <TabsTrigger value="notices">
+            <Bell className="mr-2 h-4 w-4" />
+            Notices
+          </TabsTrigger>
+          <TabsTrigger value="blog">
+            <BookOpen className="mr-2 h-4 w-4" />
+            Blog
+          </TabsTrigger>
+          <TabsTrigger value="achievements">
+            <Trophy className="mr-2 h-4 w-4" />
+            Achievements
+          </TabsTrigger>
+          <TabsTrigger value="courses">
+            <GraduationCap className="mr-2 h-4 w-4" />
+            Courses
+          </TabsTrigger>
+          </TabsList>
+        </div>
 
         <TabsContent value="homepage">
             <Card>
@@ -192,6 +214,46 @@ export default function AdminDashboardPage() {
                 </CardHeader>
                 <AdminFooter />
             </Card>
+        </TabsContent>
+
+        <TabsContent value="notices">
+          <Card>
+            <CardHeader>
+              <CardTitle>Notice Board</CardTitle>
+              <CardDescription>Manage published notices, circulars, and announcements.</CardDescription>
+            </CardHeader>
+            <AdminNotices />
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="blog">
+          <Card>
+            <CardHeader>
+              <CardTitle>Blog Posts</CardTitle>
+              <CardDescription>Write and manage blog posts and articles.</CardDescription>
+            </CardHeader>
+            <AdminBlog />
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="achievements">
+          <Card>
+            <CardHeader>
+              <CardTitle>Student Achievements</CardTitle>
+              <CardDescription>Add and manage student awards and recognitions.</CardDescription>
+            </CardHeader>
+            <AdminAchievements />
+          </Card>
+        </TabsContent>
+
+        <TabsContent value="courses">
+          <Card>
+            <CardHeader>
+              <CardTitle>Courses</CardTitle>
+              <CardDescription>Manage course listings, syllabi and details.</CardDescription>
+            </CardHeader>
+            <AdminCourses />
+          </Card>
         </TabsContent>
       </Tabs>
     </div>
